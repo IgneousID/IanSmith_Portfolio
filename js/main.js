@@ -12,6 +12,7 @@ import { POINTS, EXTRA_SECTIONS, TRAILS, layoutPoints, sitesFor } from './places
 
 
 const ACCENT = new THREE.Color('#ff6b35');
+const MUTED = new THREE.Color('#8f8a86'); // greyed pin: hovered while another place is open
 const BG = new THREE.Color('#141414');
 
 const root = document.documentElement;
@@ -515,7 +516,7 @@ function init() {
       hitTargets.push(hit);
       g.add(ring, disc, beam, gem, hit);
       content.add(g);
-      p.marker = { group: g, ring, disc, gem };
+      p.marker = { group: g, ring, disc, gem, beam };
       p.anchor = new THREE.Vector3(0, BEAM + 0.12, 0);
     });
     console.info(`[topo] terrain ${seed} built in ${Math.round(performance.now() - t0)} ms`);
@@ -576,13 +577,21 @@ function init() {
   // point isn't hidden behind the panel.
   let viewShift = 0;
   const wideQuery = window.matchMedia('(min-width: 800px)');
+  // The intro card (top left) covers part of the map on wide screens, so the
+  // overview shifts right while it is open. js/intro.js sends 'intro-toggle'.
+  const introCard = document.getElementById('intro-card');
+  function introShift() {
+    if (!introCard || !wideQuery.matches || introCard.classList.contains('is-collapsed')) return 0;
+    return (introCard.getBoundingClientRect().right) / 2;
+  }
   function applyViewOffset() {
     const w = container.clientWidth, h = container.clientHeight;
-    if (viewShift <= 0.001) {
+    const left = introShift() * (1 - viewShift);
+    if (viewShift <= 0.001 && left < 1) {
       camera.clearViewOffset();
     } else if (wideQuery.matches) {
-      const pw = Math.min(460, w * 0.45);
-      camera.setViewOffset(w, h, (pw / 2) * viewShift, 0, w, h);
+      const pw = Math.max(460, w * 0.45);
+      camera.setViewOffset(w, h, (pw / 2) * viewShift - left, 0, w, h);
     } else {
       camera.setViewOffset(w, h, 0, h * 0.08 * viewShift, w, h);
     }
@@ -594,6 +603,7 @@ function init() {
   controls.target.copy(ORIGIN);
   controls.maxDistance = fitDistance() * 1.8;
   window.addEventListener('resize', resize);
+  window.addEventListener('intro-toggle', applyViewOffset);
 
   // ----- camera fly-to animation -----
   let tween = null;
@@ -645,6 +655,7 @@ function init() {
       else a.removeAttribute('aria-current');
     });
     POINTS.forEach((q) => q.label_el.classList.toggle('is-active', q.id === id));
+    setHover(hoverId);
     live.textContent = `Showing ${p ? p.label : article.querySelector('h2').textContent}. Press Escape to return to the map.`;
     const heading = panel.querySelector(`article[data-section="${id}"] h2`);
     heading?.focus({ preventScroll: true });
@@ -671,6 +682,7 @@ function init() {
     if (reducedMotion) hide(); else setTimeout(hide, 350);
     navLinks.forEach((a) => a.removeAttribute('aria-current'));
     POINTS.forEach((q) => q.label_el.classList.remove('is-active'));
+    setHover(hoverId);
     flyTo(homePosition(), ORIGIN, 0);
     live.textContent = 'Back to the map overview.';
     if (restoreFocus && returnFocusTo && document.contains(returnFocusTo)) returnFocusTo.focus({ preventScroll: true });
@@ -714,12 +726,18 @@ function init() {
     return hit ? hit.object.userData.id : null;
   }
 
+  // While a place is open its pin keeps the hover look. Hovering another pin
+  // then shows a quieter, greyed version, so the open place stays the focus.
   function setHover(id) {
     hoverId = id;
     renderer.domElement.style.cursor = id ? 'pointer' : '';
-    POINTS.forEach((p) => p.label_el.classList.toggle('is-hover', p.id === id));
+    POINTS.forEach((p) => {
+      p.label_el.classList.toggle('is-hover', p.id === id);
+      p.label_el.classList.toggle('is-muted-hover', p.id === id && !!activeId && p.id !== activeId);
+    });
+    const focus = id || activeId;
     trails.forEach((t) => {
-      t.line.material.opacity = !id ? 0.7 : t.ends.includes(id) ? 1 : 0.25;
+      t.line.material.opacity = !focus ? 0.7 : t.ends.includes(focus) ? 1 : 0.25;
     });
   }
 
@@ -1159,12 +1177,19 @@ function init() {
     // gentle pulse on the markers
     const pulse = reducedMotion ? 0 : (Math.sin(now / 1200) + 1) / 2;
     POINTS.forEach((p) => {
-      const on = p.id === hoverId || p.id === activeId;
-      const s = (on ? 1.35 : 1) + pulse * 0.25;
+      const active = p.id === activeId;
+      const muted = !!activeId && !active && p.id === hoverId; // greyed hover while another place is open
+      const on = active || (p.id === hoverId && !muted);
+      const s = (on ? 1.35 : muted ? 1.15 : 1) + (active ? 0 : pulse * 0.25);
       p.marker.ring.scale.setScalar(s);
-      p.marker.ring.material.opacity = 1 - pulse * 0.5;
+      p.marker.ring.material.opacity = active ? 1 : 1 - pulse * 0.5;
       p.marker.gem.rotation.y = reducedMotion ? 0 : now / 2400;
-      p.marker.gem.scale.setScalar(on ? 1.4 : 1);
+      p.marker.gem.scale.setScalar(on ? 1.4 : muted ? 1.15 : 1);
+      const tint = muted ? MUTED : ACCENT;
+      p.marker.ring.material.color.copy(tint);
+      p.marker.disc.material.color.copy(tint);
+      p.marker.gem.material.color.copy(tint);
+      p.marker.beam.material.color.copy(tint);
     });
 
     // fade distant lines a little for depth

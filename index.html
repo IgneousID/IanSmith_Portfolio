@@ -4,7 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ian Smith · Product Strategy &amp; Design</title>
-  <meta name="description" content="Ian Smith, product strategist and designer. Explore an interactive topographic map of his work.">
+  <meta name="description" content="Ian Smith, product strategist and UX designer (BFA, University of North Texas, May 2027). Case studies from DFW Airport, rural energy resilience and urban heat.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ian Smith">
+  <meta property="og:title" content="Ian Smith · Product Strategy &amp; Design">
+  <meta property="og:description" content="Product strategist and UX designer who turns what people need into products teams can build. Explore the work on an interactive topographic map.">
+  <meta property="og:url" content="https://igneousid.github.io/IanSmith_Portfolio/">
+  <meta property="og:image" content="https://igneousid.github.io/IanSmith_Portfolio/img/og-preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#141414">
   <link rel="stylesheet" href="css/style.css">
 
@@ -19,13 +28,33 @@
   </script>
   <script type="module" src="js/main.js"></script>
   <script type="module" src="js/nav-menu.js"></script>
+  <script type="module" src="js/intro.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#section-nav">Skip to section links</a>
 
   <header class="site-header">
     <p class="wordmark"><a id="home-link" href="./">Ian Smith</a></p>
-    <p class="tagline">Product strategist &amp; designer</p>
+    <p class="tagline" data-intro="role">Product strategist &amp; UX designer</p>
+
+    <!-- First screen: who Ian is and what he does. The text follows the resume
+         the visitor came from (?from=ps, ?from=ux or ?from=pm); see js/intro.js. -->
+    <section id="intro-card" class="intro-card" aria-labelledby="intro-title">
+      <button class="intro-collapse" type="button" aria-expanded="true" aria-controls="intro-body">
+        <span class="intro-collapse-open">Explore the map</span><span class="intro-collapse-closed">About Ian</span>
+      </button>
+      <div id="intro-body" class="intro-body">
+        <p id="intro-title" class="intro-title" data-intro="title">I turn what people need into products teams can build.</p>
+        <p class="intro-text" data-intro="text">At DFW Airport I stood up the first Innovation Consumer Council, giving leadership go/no-go evidence from 250 travelers in 10 days instead of 2 months. I bring research, data, prototyping and storytelling together so teams can make confident product decisions.</p>
+        <p class="intro-actions"><a class="btn btn--primary" href="resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a> <a class="btn" href="#about">About me <svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a> <a class="btn" href="#contact">Contact</a></p>
+        <p class="intro-edu">BFA in UX Design, minor in Computer Science · University of North Texas · May 2027</p>
+        <ul class="intro-work" aria-label="Selected work">
+          <li><a href="#project-1"><span class="intro-kind">Research</span><span class="intro-name">DFW Consumer Council</span><span class="intro-out">Traveler feedback in 10 days, not 2 months</span></a></li>
+          <li><a href="#project-2"><span class="intro-kind">System design &amp; integration</span><span class="intro-name">Cooperative Connections</span><span class="intro-out">Mapping the help rural communities already have</span></a></li>
+          <li><a href="#project-3"><span class="intro-kind">UX &amp; product design</span><span class="intro-name">HeatWise</span><span class="intro-out">Personal heat risk for cities not built for heat</span></a></li>
+        </ul>
+      </div>
+    </section>
   </header>
 
   <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="section-nav" aria-label="Open menu">
@@ -69,63 +98,70 @@
       </button>
 
       <article data-section="about" aria-labelledby="h-about">
-        <p class="eyebrow">01 · Base camp</p>
+        <p class="eyebrow">01 · Start here</p>
         <h2 id="h-about" tabindex="-1">About me</h2>
         <div class="intro">
-          <!-- Placeholder: replace with your headshot, e.g. <img class="headshot" src="headshot.jpg" alt="Ian Smith"> -->
+          <!-- Placeholder: replace with your headshot, e.g. <img class="headshot" src="img/headshot.jpg" alt="Ian Smith"> -->
           <div class="headshot headshot--placeholder" role="img" aria-label="Headshot coming soon"><span aria-hidden="true">IS</span></div>
-          <p class="lead">Hi, I’m Ian Smith. I’m a product strategist and designer, finishing my BFA in UX Design at the University of North Texas.</p>
+          <p class="lead">Hi, I’m Ian Smith. I’m a product strategist and UX designer finishing my BFA at the University of North Texas, and my goal is to lead products, first as a product owner and one day as a chief product officer.</p>
         </div>
-        <p>I’ve never thought of myself as an artist, but I’ve always been a systems thinker. I started out in engineering and moved into design because it offered the same problem solving with far more breadth. Product strategy is where it all clicks for me: thinking in systems, big and small, and figuring out what’s worth building.</p>
+        <p>I think in systems, and I’m a designer. I started in engineering, then dove into design because it let me solve the same kinds of problems with far more breadth. Product strategy is where the two come together: seeing the whole system, and deciding what’s worth building.</p>
         <h3>How I work</h3>
-        <p>I start with context: where, why and how. As I learn more, I move into abstraction, boiling a problem down to its simplest parts and why each one matters to the story. I think out loud and on a whiteboard, and I’m driven to make things happen.</p>
-        <p>I’m also working to become a better storyteller. I’ve joined my school’s improv club and my local Toastmasters chapter, so I can explain design decisions with confidence and bring stakeholders along with a clear narrative.</p>
-        <h3>Where I’ve been</h3>
-        <ul class="timeline">
-          <li><span>DFW Airport</span> Innovation project manager intern, 2026</li>
-          <li><span>EndoMD</span> Lead web developer and research assistant, 2024 to now</li>
-          <li><span>Target</span> Design researcher, student research contract, 2024 to 2025</li>
-          <li><span>Citi</span> Analyst and UI developer intern, 2023</li>
+        <ul class="how-list">
+          <li><strong>I learn first.</strong> I love to learn, and it drives me to research and understand the context of every problem I take on.</li>
+          <li><strong>I start big, then simplify.</strong> I begin with the whole picture and work down layer by layer until each part is clear. I love a whiteboard. I think out loud and with my hands, and I communicate visually.</li>
+          <li><strong>I tell the story.</strong> I do improv with my school’s club and public speaking with my local Toastmasters chapter. I speak with confidence and use a clear narrative to bridge teams, align stakeholders and move toward business goals.</li>
         </ul>
         <h3>Off the clock</h3>
-        <p>You’ll usually find me hiking, camping or on a road trip. I’m working toward visiting every Texas state park. I love hockey, and I’ve always been a maker.</p>
+        <ul class="clock-tiles">
+          <li><strong>Outdoors</strong> Hiking, camping and road trips. I’m working toward visiting every Texas state park.</li>
+          <li><strong>Hockey</strong> I love the game, on the ice or in the stands.</li>
+          <li><strong>Making</strong> I’ve always been a maker, building things with my hands.</li>
+          <li><strong>Slow days</strong> Drawing, journaling, thrifting, board games and good coffee.</li>
+        </ul>
         <p class="about-links"><a href="#contact">Get in touch</a> · <a href="resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a></p>
       </article>
 
       <article data-section="project-1" aria-labelledby="h-p1">
-        <p class="eyebrow">02 · Summit</p>
+        <p class="eyebrow">02 · Research</p>
         <h2 id="h-p1" tabindex="-1">Innovation Consumer Council</h2>
         <p class="lead">Consumer feedback in 10 days, not 2 months.</p>
+        <dl class="impact impact--panel"><div><dt>10 days</dt><dd>from concept to traveler feedback, down from about 2 months</dd></div><div><dt>250</dt><dd>travelers in the first study, recruited in 7 days</dd></div><div><dt>~$5K</dt><dd>per study after setup, versus $15–25K</dd></div></dl>
+        <ul class="tags" aria-label="Skills"><li>Research operations</li><li>Vendor negotiation</li><li>Stakeholder alignment</li><li>Concept testing</li><li>Leadership readouts</li></ul>
         <dl class="facts"><div><dt>Role</dt><dd>Innovation Project Manager (intern), project lead</dd></div><div><dt>Timeline</dt><dd>May – Jul 2026 (10 weeks)</dd></div><div><dt>Team</dt><dd>Led it myself, with oversight from my manager and support from a 5-person innovation team</dd></div></dl>
-        <p>I stood up DFW Airport's Innovation Consumer Council, a fast way for the innovation team to hear from real travelers before committing money to an idea. Its first study went from concept selection to 240 consumer responses and a leadership readout in about 10 days. The traditional route took about 2 months and could cost $20,000 or more.</p>
-        <div class="panel-hard"><p class="struggle-tag">Where it got hard</p><ul><li>I lost half my internship before the real work could start.</li><li>Recruiting the right people, fast.</li><li>Owning it alone.</li></ul></div>
+        <p>I stood up DFW Airport's Innovation Consumer Council, a fast way for the innovation team to hear from real travelers before committing money to an idea. Its first study went from concept selection to answers from 250 travelers and a leadership readout in about 10 days, for about $5K. The traditional route took about 2 months and $15–25K.</p>
+        <div class="panel-hard"><p class="struggle-tag">Challenges and triumphs</p><ul><li>I lost half my internship before the real work could start.</li><li>Recruiting the right people, fast.</li><li>Owning it alone.</li></ul></div>
         <p class="panel-actions"><a class="btn btn--primary" href="dfw-consumer-council.html">Read the case study <svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></p>
       </article>
 
       <article data-section="project-2" aria-labelledby="h-p2">
-        <p class="eyebrow">03 · The falls</p>
+        <p class="eyebrow">03 · System design &amp; integration</p>
         <h2 id="h-p2" tabindex="-1">Cooperative Connections</h2>
         <p class="lead">Helping rural electric co-ops mobilize the help their communities already have.</p>
+        <dl class="impact impact--panel"><div><dt>4</dt><dd>outage journeys mapped, before, during and after the outage</dd></div><div><dt>2</dt><dd>connected products on one shared network: a co-op dashboard and a partner portal</dd></div><div><dt>0</dt><dd>new infrastructure needed: it organizes help communities already give</dd></div></dl>
+        <ul class="tags" aria-label="Skills"><li>Systems mapping</li><li>Service design</li><li>Stakeholder research</li><li>Dashboard UX</li><li>Team leadership</li></ul>
         <dl class="facts"><div><dt>Role</dt><dd>Team lead &amp; project manager</dd></div><div><dt>Timeline</dt><dd>Fall 2026 capstone, UNT</dd></div><div><dt>Team</dt><dd>2 (with Quincy)</dd></div></dl>
         <p>When the power goes out in rural Texas, help is often far away, but neighbors, churches and local groups already step in. Cooperative Connections is a dashboard and partner portal that gives rural electric cooperatives a map of that community help. It shows where coverage has gaps and helps them fill those gaps with local partners, so outages hurt less without building anything new.</p>
-        <div class="panel-hard"><p class="struggle-tag">Where it got hard</p><ul><li>The system was enormous.</li><li>Our first concept was too vague.</li><li>Leading a two-person capstone at full scale.</li></ul></div>
+        <div class="panel-hard"><p class="struggle-tag">Challenges and triumphs</p><ul><li>The system was enormous.</li><li>Our first concept was too vague.</li><li>Leading a two-person capstone at full scale.</li></ul></div>
         <p class="panel-actions"><a class="btn btn--primary" href="cooperative-connections.html">Read the case study <svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></p>
       </article>
 
       <article data-section="project-3" aria-labelledby="h-p3">
-        <p class="eyebrow">04 · The lake</p>
+        <p class="eyebrow">04 · UX &amp; product design</p>
         <h2 id="h-p3" tabindex="-1">HeatWise</h2>
         <p class="lead">Personal heat risk for people in cities that were never built for heat.</p>
+        <dl class="impact impact--panel"><div><dt>28</dt><dd>“How might we” questions, narrowed to one clear focus</dd></div><div><dt>4</dt><dd>personas, including older renters who live alone</dd></div><div><dt>4</dt><dd>core features: heat score, why it’s high, cool down now, your circle</dd></div></dl>
+        <ul class="tags" aria-label="Skills"><li>UX research</li><li>Scope strategy</li><li>Mobile UX</li><li>Personas</li><li>Team leadership</li></ul>
         <dl class="facts"><div><dt>Role</dt><dd>Team lead &amp; project manager</dd></div><div><dt>Timeline</dt><dd>Fall 2026 capstone, UNT</dd></div><div><dt>Team</dt><dd>2 (with Gabi)</dd></div></dl>
         <p>Heat waves are reaching U.S. cities that have little experience managing them. HeatWise is a mobile app for renters, older adults and people with health conditions. It explains what today's heat means for <em>their</em> body, shows where they can cool down right now, and helps them check on the people they care for.</p>
-        <div class="panel-hard"><p class="struggle-tag">Where it got hard</p><ul><li>Our scope was too big, and it was costing us.</li><li>Choosing between two good directions.</li><li>Keeping a two-person team moving.</li></ul></div>
+        <div class="panel-hard"><p class="struggle-tag">Challenges and triumphs</p><ul><li>Our scope was too big, and it was costing us.</li><li>Choosing between two good directions.</li><li>Keeping a two-person team moving.</li></ul></div>
         <p class="panel-actions"><a class="btn btn--primary" href="heatwise.html">Read the case study <svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></p>
       </article>
 
       <article data-section="contact" aria-labelledby="h-contact">
-        <p class="eyebrow">Ranger station</p>
+        <p class="eyebrow">Get in touch</p>
         <h2 id="h-contact" tabindex="-1">Contact</h2>
-        <p>I’m looking for roles in product strategy, innovation and service strategy, and project management. Email is the fastest way to reach me.</p>
+        <p>I’m looking for full-time roles starting in 2027 in product strategy, UX design and project management. Email is the fastest way to reach me.</p>
         <ul class="contact-list">
           <li><span>Email</span> <a href="mailto:ian@smith-family.me">ian@smith-family.me</a></li>
           <li><span>LinkedIn</span> <a href="https://www.linkedin.com/in/iansmithdesign" target="_blank" rel="noopener">linkedin.com/in/iansmithdesign</a></li>

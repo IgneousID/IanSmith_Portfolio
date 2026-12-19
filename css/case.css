@@ -28,7 +28,7 @@
 .section-nav a[aria-current="page"], .section-nav a[aria-current="page"] .num { color: var(--accent); }
 
 /* One readable column, with pictures allowed to run a little wider */
-.case { max-width: 700px; margin: 0 auto; padding: 120px 24px 40px; }
+.case { max-width: max(700px, 45vw); margin: 0 auto; padding: 120px 24px 40px; }
 .case h1 { margin: 0; font-size: clamp(2.1rem, 5vw, 3.2rem); line-height: 1.05; letter-spacing: -0.02em; }
 .case-sub { margin: 10px 0 0; color: var(--muted); font-size: 1.1rem; }
 .case-lead { margin: 28px 0 0; font-size: 1.35rem; line-height: 1.4; }
@@ -85,7 +85,7 @@
 .fig--stat figcaption { padding: 0; }
 
 .case-next { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-top: 72px; padding-top: 28px; border-top: 1px solid var(--line); }
-.case-footer { max-width: 700px; margin: 0 auto; padding: 24px 24px 48px; color: var(--muted); font-size: 0.88rem; }
+.case-footer { max-width: max(700px, 45vw); margin: 0 auto; padding: 24px 24px 48px; color: var(--muted); font-size: 0.88rem; }
 
 /* Narrow screens: map and nav stop floating so they don't cover the text */
 @media (max-width: 1100px) {
@@ -113,3 +113,16 @@
 }
 .case section .struggle-tag { font-size: 0.72rem; line-height: 1.4; }
 .case section .struggle h3 { font-size: 1.3rem; }
+
+/* ---- Dec 2026: impact, tags, question lead, page contents ---- */
+.question--lead { margin: 24px 0 0; }
+.results { margin: 28px 0 0; }
+.case-toc { margin: 28px 0 0; padding: 16px 0; border-block: 1px solid var(--line); }
+.case-toc ol { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0; padding: 0; list-style: none; }
+.case-toc li { margin: 0; }
+.case-toc a { text-decoration: none; font-size: 0.95rem; }
+.case-toc .num { margin-right: 4px; font: 0.7rem var(--mono); color: var(--accent); }
+.case section { scroll-margin-top: 24px; }
+.case-back { margin: 20px 0 0; color: var(--muted); font-size: 0.92rem; }
+.case .tags, .case .case-toc ol { padding-left: 0; }
+.case .tags li, .case .case-toc li { margin: 0; }
