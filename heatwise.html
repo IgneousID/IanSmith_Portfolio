@@ -5,6 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>HeatWise · Ian Smith</title>
   <meta name="description" content="Personal heat risk for people in cities that were never built for heat. A case study by Ian Smith, product strategist and designer.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ian Smith">
+  <meta property="og:title" content="HeatWise · Ian Smith">
+  <meta property="og:description" content="Personal heat risk for people in cities that were never built for heat. A case study by Ian Smith, product strategist and designer.">
+  <meta property="og:url" content="https://igneousid.github.io/IanSmith_Portfolio/heatwise.html">
+  <meta property="og:image" content="https://igneousid.github.io/IanSmith_Portfolio/img/og-preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#141414">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/case.css">
@@ -37,40 +46,43 @@
   </nav>
 
   <main id="main" class="case">
-    <p class="eyebrow">04 · The lake · Case study</p>
+    <p class="eyebrow">04 · UX &amp; product design · Case study</p>
     <h1>HeatWise</h1>
     
     <p class="case-lead">Personal heat risk for people in cities that were never built for heat.</p>
+    <div class="results"><p class="tldr-label">Impact at a glance</p><dl class="impact"><div><dt>28</dt><dd>“How might we” questions, narrowed to one clear focus</dd></div><div><dt>4</dt><dd>personas, including older renters who live alone</dd></div><div><dt>4</dt><dd>core features: heat score, why it’s high, cool down now, your circle</dd></div></dl></div>
+    <p class="question question--lead"><span>Our question</span>How might we help renters and heat-inexperienced residents understand their own heat risk, so that knowledge, not fear or guesswork, guides what they do on a dangerous day?</p>
+    <ul class="tags" aria-label="Skills"><li>UX research</li><li>Scope strategy</li><li>Mobile UX</li><li>Personas</li><li>Team leadership</li></ul>
     <dl class="facts"><div><dt>Role</dt><dd>Team lead &amp; project manager</dd></div><div><dt>Timeline</dt><dd>Fall 2026 capstone, UNT</dd></div><div><dt>Team</dt><dd>2 (with Gabi)</dd></div><div><dt>Tools</dt><dd>Figma, FigJam, Figma Make</dd></div></dl>
     <div class="tldr"><p class="tldr-label">In short</p><p>Heat waves are reaching U.S. cities that have little experience managing them. HeatWise is a mobile app for renters, older adults and people with health conditions. It explains what today's heat means for <em>their</em> body, shows where they can cool down right now, and helps them check on the people they care for.</p></div>
-    <div class="case-actions"><a class="btn btn--primary" href="https://www.figma.com/proto/P9zV8Pib4g94ugI0aq5wxk/Workspace---Design-File?page-id=267%3A3454" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M5 3.5v9l7-4.5Z"/></svg> View the prototype</a><a class="btn" href="#where-it-got-hard">Where it got hard <svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
+    <div class="case-actions"><a class="btn btn--primary" href="https://www.figma.com/proto/P9zV8Pib4g94ugI0aq5wxk/Workspace---Design-File?page-id=267%3A3454" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M5 3.5v9l7-4.5Z"/></svg> View the prototype</a><a class="btn" href="#challenges-and-triumphs">Challenges and triumphs <svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
+    <nav class="case-toc" aria-label="On this page"><p class="tldr-label">On this page</p><ol><li><a href="#the-problem"><span class="num" aria-hidden="true">01</span> The problem</a></li><li><a href="#research"><span class="num" aria-hidden="true">02</span> Research</a></li><li><a href="#what-i-learned-from-the-research"><span class="num" aria-hidden="true">03</span> What I learned from the research</a></li><li><a href="#challenges-and-triumphs"><span class="num" aria-hidden="true">04</span> Challenges and triumphs</a></li><li><a href="#the-solution"><span class="num" aria-hidden="true">05</span> The solution</a></li><li><a href="#reflection"><span class="num" aria-hidden="true">06</span> Reflection</a></li></ol></nav>
     <figure class="fig fig--phones"><div class="phones"><img src="img/case/heat-lock-danger.webp" alt="Lock screen notification: Danger, very high heat risk" loading="lazy"><img src="img/case/heat-home.webp" alt="HeatWise home screen with a heat score of 72, high" loading="lazy"><img src="img/case/heat-cool-down.webp" alt="Cool down now checklist with a Call 911 section" loading="lazy"></div><figcaption>From a danger alert, to what today’s heat means for you, to what to do right now.</figcaption></figure>
     <section id="the-problem"><h2>The problem</h2>
 <p>Extreme heat kills more Americans than any other weather event, and it's increasingly hitting cities in the Pacific Northwest, the Midwest and the Northeast, where homes, habits and public systems were designed for cool summers. Northern U.S. regions are the least prepared for heat waves.</p>
-<p>A forecast of "97°" doesn't tell a renter without reliable AC, someone on medication that affects heat tolerance, or an older adult living alone that today is dangerous <em>for them</em>. And people who don't think of themselves as "at risk" tend to ignore generic alerts.</p>
-<p class="question"><span>Our question</span>How might we help renters and heat-inexperienced residents understand their own heat risk, so that knowledge, not fear or guesswork, guides what they do on a dangerous day?</p></section><section id="research"><h2>Research</h2>
+<p>A forecast of "97°" doesn't tell a renter without reliable AC, someone on medication that affects heat tolerance, or an older adult living alone that today is dangerous <em>for them</em>. And people who don't think of themselves as "at risk" tend to ignore generic alerts.</p></section><section id="research"><h2>Research</h2>
 <ul><li><strong>Secondary research</strong> on urban heat islands, heat-related illness, and heat measures such as the Universal Thermal Climate Index and "feels like" temperature</li><li><strong>A comparison of how cities handle heat,</strong> from U.S. cities to Singapore and European countries, ranked against a shared set of criteria</li><li><strong>Expert input</strong> from UNT faculty and subject librarians</li><li><strong>Personas, empathy maps and storyboards</strong> for renters, medically vulnerable people and caregivers</li><li><strong>28 "How might we" questions</strong> grouped into individual immediate action, individual preparedness, community action, and heat knowledge</li></ul>
 <figure class="fig fig--tall"><a href="img/case/heat-persona.webp" target="_blank" rel="noopener"><img src="img/case/heat-persona.webp" alt="Persona profile for Ruth Alvarez, an older renter living alone" loading="lazy"></a><figcaption>One of four personas, Ruth: an older renter living alone, for whom a “normal” hot day can be dangerous.</figcaption></figure></section><section id="what-i-learned-from-the-research"><h2>What I learned from the research</h2>
-<ol><li><strong>Long-term fixes need policy.</strong> The most effective heat solutions, like tree canopy, cool roofs and cooling infrastructure, rely on city funding and government mandates.</li><li><strong>Risk is personal.</strong> Age, health conditions, medications and housing change what a given temperature means for each person.</li><li><strong>Social isolation amplifies heat risk.</strong> Research on heat-related deaths points to living alone as a major factor, and interventions rooted in social connection work.</li><li><strong>People act on timing, not temperature.</strong> Alerts help only if they arrive early enough, at the right time of day, with a clear next step.</li></ol></section><section id="where-it-got-hard" class="hard"><h2>Where it got hard</h2>
+<ol><li><strong>Long-term fixes need policy.</strong> The most effective heat solutions, like tree canopy, cool roofs and cooling infrastructure, rely on city funding and government mandates.</li><li><strong>Risk is personal.</strong> Age, health conditions, medications and housing change what a given temperature means for each person.</li><li><strong>Social isolation amplifies heat risk.</strong> Research on heat-related deaths points to living alone as a major factor, and interventions rooted in social connection work.</li><li><strong>People act on timing, not temperature.</strong> Alerts help only if they arrive early enough, at the right time of day, with a clear next step.</li></ol></section><section id="challenges-and-triumphs" class="hard"><h2>Challenges and triumphs</h2>
 <aside class="struggle">
-  <p class="struggle-tag"><svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 13 6.5 5.5 9 9.5l1.5-2L14 13Z"/></svg> Struggle 1 of 3</p>
+  <p class="struggle-tag"><svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 13 6.5 5.5 9 9.5l1.5-2L14 13Z"/></svg> Challenge 1 of 3</p>
   <h3>Our scope was too big, and it was costing us.</h3>
   <p>We started at the scale of whole cities: policy, infrastructure, rankings of how cities around the world handle heat. The research was fascinating, but our pace slipped. Most of the fixes we found needed government funding or mandates, which neither a design team nor an individual can deliver.</p>
-  <div class="struggle-fix"><p class="struggle-tag struggle-tag--fix"><svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 8.5 3 3 7-7"/></svg> How I got through it</p>
+  <div class="struggle-fix"><p class="struggle-tag struggle-tag--fix"><svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 8.5 3 3 7-7"/></svg> Triumph</p>
   <p>As team lead, I called it. We narrowed from long-term city solutions to <strong>short-term actions individuals can take today</strong>. We said so openly at our midpoint presentation, explained why, and showed how the research led us there. Narrowing the scope got us back on track and gave us a real person to design for.</p></div>
 </aside>
 <aside class="struggle">
-  <p class="struggle-tag"><svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 13 6.5 5.5 9 9.5l1.5-2L14 13Z"/></svg> Struggle 2 of 3</p>
+  <p class="struggle-tag"><svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 13 6.5 5.5 9 9.5l1.5-2L14 13Z"/></svg> Challenge 2 of 3</p>
   <h3>Choosing between two good directions.</h3>
   <p>After affinity mapping, we were split between two problem statements: heat education and predictive resourcing.</p>
-  <div class="struggle-fix"><p class="struggle-tag struggle-tag--fix"><svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 8.5 3 3 7-7"/></svg> How I got through it</p>
+  <div class="struggle-fix"><p class="struggle-tag struggle-tag--fix"><svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 8.5 3 3 7-7"/></svg> Triumph</p>
   <p>We set a deadline to decide and tested both against the same criteria: what must be true for each to work, and which our research supported. Education won, and the community check-in idea from both directions survived into the final design as "Your circle."</p></div>
 </aside>
 <aside class="struggle">
-  <p class="struggle-tag"><svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 13 6.5 5.5 9 9.5l1.5-2L14 13Z"/></svg> Struggle 3 of 3</p>
+  <p class="struggle-tag"><svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 13 6.5 5.5 9 9.5l1.5-2L14 13Z"/></svg> Challenge 3 of 3</p>
   <h3>Keeping a two-person team moving.</h3>
   <p>Early weeks slipped because tasks were too big and project time kept getting squeezed by other classes.</p>
-  <div class="struggle-fix"><p class="struggle-tag struggle-tag--fix"><svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 8.5 3 3 7-7"/></svg> How I got through it</p>
+  <div class="struggle-fix"><p class="struggle-tag struggle-tag--fix"><svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 8.5 3 3 7-7"/></svg> Triumph</p>
   <p>As PM, I changed how we worked, not just what we worked on. We set dedicated project time, put it on the calendar, and broke every task into smaller pieces. Our weekly check-ins became about clearing blockers rather than reporting status.</p></div>
 </aside></section><section id="the-solution"><h2>The solution</h2>
 <p><strong>Your heat score.</strong> A daily score from Low to Danger, built from the forecast plus personal factors like health conditions and medications. Users can add a medication and get more specific guidance.</p>
@@ -81,11 +93,12 @@
 <p><strong>Your circle.</strong> Add the people you care for, see their heat risk at a glance, and send a check-in, so caregivers and family can look out for someone who lives alone.</p>
 <figure class="fig fig--phones"><div class="phones"><img src="img/case/heat-circle.webp" alt="People you care for, with each person’s heat score" loading="lazy"><img src="img/case/heat-check-in.webp" alt="Sending a check-in to Rida with an optional note" loading="lazy"></div><figcaption>Your circle: see the heat risk of people you look out for, and check in with one tap.</figcaption></figure>
 <p>Privacy is designed in: users choose what health information to share, and it shapes guidance without being exposed to their circle.</p></section><section id="reflection"><h2>Reflection</h2>
-<p>Draft starter: The most important decision on HeatWise wasn't a screen. It was the moment we admitted our scope was too big and chose the version of the problem we could actually help with. That's the kind of call I want to keep making as a product owner.</p></section>
+<p>The most important decision on HeatWise wasn't a screen. It was the moment we admitted our scope was too big and chose the version of the problem we could actually help with. That's the kind of call I want to keep making as a product owner.</p></section>
     <nav class="case-next" aria-label="More case studies">
-      <a href="index.html#project-3" class="btn"><span aria-hidden="true">←</span> Back to the map</a>
+      <a href="cooperative-connections.html" class="btn"><span aria-hidden="true">←</span> Previous: Cooperative Connections</a>
       <a href="dfw-consumer-council.html" class="btn btn--primary">Next: DFW Consumer Council <svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
     </nav>
+    <p class="case-back"><a href="index.html#project-3">Back to the map</a> · <a href="index.html#contact">Get in touch</a> · <a href="resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a></p>
   </main>
 
   <footer class="case-footer">

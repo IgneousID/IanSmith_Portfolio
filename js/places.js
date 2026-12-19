@@ -10,12 +10,13 @@ import { mulberry32 } from './terrain.js';
 // quarter of the map (`quadrant`: x and z signs, -1 = left/back, 1 = right/front)
 // and moves around inside it every time the terrain is regenerated.
 // ---------------------------------------------------------------------------
+// `place` is the small line under the label: the type of work.
 // `kind` picks the landform the terrain builds there: camp, peak, falls or lake.
 export const POINTS = [
-  { id: 'about',     label: 'About me',  place: 'Base camp', kind: 'camp',  quadrant: [-1, 1] },
-  { id: 'project-1', label: 'DFW Consumer Council', place: 'Summit',    kind: 'peak',  page: 'dfw-consumer-council.html',  quadrant: [-1, -1] },
-  { id: 'project-2', label: 'Cooperative Connections', place: 'The falls', kind: 'falls', page: 'cooperative-connections.html', quadrant: [1, -1] },
-  { id: 'project-3', label: 'HeatWise', place: 'The lake',  kind: 'lake',  page: 'heatwise.html',  quadrant: [1, 1] },
+  { id: 'about',     label: 'About me',  place: 'Start here', kind: 'camp',  quadrant: [-1, 1] },
+  { id: 'project-1', label: 'DFW Consumer Council', place: 'Research',    kind: 'peak',  page: 'dfw-consumer-council.html',  quadrant: [-1, -1] },
+  { id: 'project-2', label: 'Cooperative Connections', place: 'System design & integration', kind: 'falls', page: 'cooperative-connections.html', quadrant: [1, -1] },
+  { id: 'project-3', label: 'HeatWise', place: 'UX & product design',  kind: 'lake',  page: 'heatwise.html',  quadrant: [1, 1] },
 ];
 // Sections that open in the panel but have no place on the map.
 export const EXTRA_SECTIONS = ['contact'];

@@ -15,9 +15,26 @@ A static site (plain HTML, CSS and JavaScript). There is no build step: GitHub P
 | `js/terrain.js` | Generates the stacked contour terrain. `seed` in `CONFIG` is the landscape the page opens with; the New terrain button (or G) picks a random one while keeping the landmarks in place. |
 | `js/trails.js` | Plans each trail like a hiker would: avoids cliffs and water, prefers gentle ground, wanders a little. `WANDER` sets how much. |
 | `js/sky-data.js` | The night sky: about 2,000 real stars and the constellation lines. Data from [d3-celestial](https://github.com/ofrohn/d3-celestial) by Olaf Frohn (BSD-3-Clause licence), based on the Hipparcos catalogue. |
+| `js/intro.js` | The first-screen intro card. Its wording follows the resume the visitor came from (see below). |
 | `js/main.js` | Camera, controls, markers, trails and the section panel. The `POINTS` list at the top sets where each place sits on the map. |
 
 The 3D library (three.js 0.170.0) loads from a CDN via the `importmap` in `index.html`.
+
+## Links from each resume
+
+The intro card on the first screen changes to match the resume a visitor came from. Add one of these to the portfolio link on each resume:
+
+| Resume | Link ending | Headline |
+| --- | --- | --- |
+| Product Strategy (also the default) | `?from=ps` | Product strategist & UX designer |
+| UX Design | `?from=ux` | UX strategist & designer |
+| Project Management | `?from=pm` | Project manager & UX strategist |
+
+For example `https://igneousid.github.io/IanSmith_Portfolio/?from=ux`. Edit the wording in `PROFILES` at the top of `js/intro.js`.
+
+## Case studies
+
+The three case study pages and the project summaries in `index.html` are generated from Markdown drafts by `build_case_studies.py` (kept in the project files, not in this repo). Edit the drafts and rebuild rather than editing those pages by hand.
 
 ## Resume
 
@@ -27,7 +44,7 @@ Save your resume in this folder as `resume.pdf`. The Resume button and the Conta
 
 1. Add a link in the `<nav>` in `index.html`, e.g. `<a href="#project-4">`.
 2. Add an `<article data-section="project-4">` inside the panel.
-3. Add `{ id: 'project-4', label: 'Project 4', place: 'The overlook', kind: 'peak', quadrant: [1, 1] }` to `POINTS` in `js/main.js`. `kind` is the landform (`camp`, `peak`, `falls` or `lake`, one of each for now) and `quadrant` is the quarter of the map it wanders in. Spacing rules (`MIN_GAP`, `EDGE_MARGIN`) sit just below `POINTS`.
+3. Add `{ id: 'project-4', label: 'Project 4', place: 'Product design', kind: 'peak', quadrant: [1, 1] }` to `POINTS` in `js/main.js`. `kind` is the landform (`camp`, `peak`, `falls` or `lake`, one of each for now) and `quadrant` is the quarter of the map it wanders in. `place` is the small line under the map label: the type of work. Spacing rules (`MIN_GAP`, `EDGE_MARGIN`) sit just below `POINTS`.
 
 ## Preview locally
 
